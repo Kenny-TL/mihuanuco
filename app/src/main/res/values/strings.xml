@@ -1,3 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">mihuanuco</string>
+
+    <!-- Aplicación -->
+    <string name="app_name">MiHuánuco</string>
+    <string name="app_slogan">Descubre lo nuestro</string>
+    <string name="slogan">Descubre, comparte y disfruta Huánuco</string>
+
+    <!-- Navegación -->
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_lugares">Lugares turísticos</string>
+    <string name="menu_registro">Registrarse</string>
+    <string name="menu_proponer">Proponer un lugar</string>
+
+    <!-- Pantalla principal -->
+    <string name="home_title">¿Qué deseas hacer?</string>
+    <string name="home_subtitle">Descubre lugares increíbles de nuestra región</string>
+    <string name="home_search_hint">¿Qué lugar deseas conocer?</string>
+    <string name="home_categories">Categorías</string>
+    <string name="home_featured">Lugares destacados</string>
+    <string name="home_see_all">Ver todos</string>
+
+    <!-- Acciones principales -->
+    <string name="explore_places">Explorar lugares turísticos</string>
+    <string name="register">Crear una cuenta</string>
+    <string name="propose_place">Proponer un lugar turístico</string>
+
+    <!-- Categorías -->
+    <string name="category_cultural">Cultural</string>
+    <string name="category_gastronomic">Gastronómico</string>
+    <string name="category_natural">Natural</string>
+
+    <!-- Lugares -->
+    <string name="places_title">Lugares turísticos</string>
+    <string name="place_detail">Ver detalles</string>
+    <string name="place_location">Ubicación</string>
+    <string name="place_schedule">Horario de atención</string>
+    <string name="place_description">Descripción</string>
+    <string name="place_rating">Calificación</string>
+    <string name="place_reviews">Reseñas</string>
+
+    <!-- Registro -->
+    <string name="register_title">Crear una cuenta</string>
+    <string name="label_names">Nombres</string>
+    <string name="label_lastnames">Apellidos</string>
+    <string name="label_email">Correo electrónico</string>
+    <string name="label_password">Contraseña</string>
+    <string name="label_confirm_password">Confirmar contraseña</string>
+    <string name="btn_register">Registrarse</string>
+
+    <!-- Proponer lugar -->
+    <string name="proposal_title">Proponer un lugar turístico</string>
+    <string name="label_place_name">Nombre del lugar</string>
+    <string name="label_category">Categoría</string>
+    <string name="label_description">Descripción</string>
+    <string name="label_location">Ubicación</string>
+    <string name="btn_submit_proposal">Enviar propuesta</string>
+
+    <!-- Validaciones -->
+    <string name="error_required">Este campo es obligatorio</string>
+    <string name="error_invalid_email">Ingresa un correo electrónico válido</string>
+    <string name="error_password">Las contraseñas no coinciden</string>
+    <string name="message_success">Operación realizada correctamente</string>
+
+    <string-array name="tipos_usuario">
+        <item>Seleccione tipo de usuario</item>
+        <item>Visitante</item>
+        <item>Admin</item>
+    </string-array>
+
+    <string-array name="categorias_lugar">
+        <item>Seleccione una categoría</item>
+        <item>Cultural</item>
+        <item>Natural</item>
+        <item>Gastronómica</item>
+    </string-array>
 </resources>

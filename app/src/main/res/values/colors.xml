@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Colores principales -->
+    <color name="primary">#14532D</color>
+    <color name="primary_dark">#123F25</color>
+    <color name="secondary">#16A34A</color>
+
+    <!-- Fondos y superficies -->
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1F5F9</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+
+    <!-- Colores complementarios -->
+    <color name="accent">#EAB308</color>
+    <color name="success">#15803D</color>
+    <color name="error">#DC2626</color>
+    <color name="divider">#E2E8F0</color>
+
+    <!-- Básicos -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
 </resources>

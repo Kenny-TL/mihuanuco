@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_lugares"
+        android:title="Explorar lugares turísticos" />
+
+    <item
+        android:id="@+id/menu_registro"
+        android:title="Registrarse" />
+
+    <item
+        android:id="@+id/menu_proponer"
+        android:title="Proponer lugar turístico" />
+
+</menu>

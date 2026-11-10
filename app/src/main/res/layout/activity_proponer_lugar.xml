@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".controller.ProponerLugarActivity">
+
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Proponer lugar turístico"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <EditText
+        android:id="@+id/edtNombreLugar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nombre del lugar"
+        android:inputType="textCapSentences"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <EditText
+        android:id="@+id/edtUbicacion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Ubicación o dirección"
+        android:inputType="textCapSentences"
+        app:layout_constraintTop_toBottomOf="@id/edtNombreLugar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/edtDescripcion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Descripción del lugar"
+        android:inputType="textCapSentences|textMultiLine"
+        android:minLines="3"
+        android:gravity="top"
+        app:layout_constraintTop_toBottomOf="@id/edtUbicacion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Spinner
+        android:id="@+id/spCategoria"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:entries="@array/categorias_lugar"
+        app:layout_constraintTop_toBottomOf="@id/edtDescripcion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/txtAcceso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tipo de acceso:"
+        app:layout_constraintTop_toBottomOf="@id/spCategoria"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <RadioGroup
+        android:id="@+id/rgAcceso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/txtAcceso"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <RadioButton
+            android:id="@+id/rbLibre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Libre" />
+
+        <RadioButton
+            android:id="@+id/rbPagado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pagado" />
+
+    </RadioGroup>
+
+    <CheckBox
+        android:id="@+id/chkConfirmacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Confirmo que la información es correcta"
+        app:layout_constraintTop_toBottomOf="@id/rgAcceso"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Switch
+        android:id="@+id/swFotografias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tengo fotografías del lugar"
+        app:layout_constraintTop_toBottomOf="@id/chkConfirmacion"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnEnviarPropuesta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Enviar propuesta"
+        app:layout_constraintTop_toBottomOf="@id/swFotografias"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

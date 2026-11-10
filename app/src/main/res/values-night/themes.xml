@@ -1,7 +1,22 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Mihuanuco" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.Mihuanuco"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">#4ADE80</item>
+        <item name="colorOnPrimary">#052E16</item>
+        <item name="colorSecondary">#86EFAC</item>
+        <item name="colorOnSecondary">#052E16</item>
+
+        <item name="colorSurface">#1E293B</item>
+        <item name="colorOnSurface">#F8FAFC</item>
+
+        <item name="android:colorAccent">#FACC15</item>
+        <item name="android:statusBarColor">#052E16</item>
+        <item name="android:navigationBarColor">#0F172A</item>
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
+
 </resources>

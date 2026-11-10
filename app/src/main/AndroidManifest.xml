@@ -22,19 +22,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".controller.LugarTuristicoActivity"
+            android:name=".controller.LugaresActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".controller.CategoriaActivity"
+            android:name=".controller.RegistroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".controller.CalificacionActivity"
+            android:name=".controller.DetalleLugarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".controller.ResenaActivity"
+            android:name=".controller.ProponerLugarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
