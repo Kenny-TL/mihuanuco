@@ -10,6 +10,10 @@
         android:title="Registrarse" />
 
     <item
+        android:id="@+id/menu_ingresar"
+        android:title="Ingresar" />
+
+    <item
         android:id="@+id/menu_proponer"
         android:title="Proponer lugar turístico" />
 

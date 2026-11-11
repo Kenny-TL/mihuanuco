@@ -1,5 +1,6 @@
 package com.udh.mihuanuco.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -22,7 +23,6 @@ public class RegistroActivity extends AppCompatActivity {
     EditText edtNombres, edtCorreo, edtContrasena;
     Spinner spTipoUsuario;
     RadioGroup rgGenero;
-    CheckBox chkTerminos;
     Button btnRegistrar;
 
     @Override
@@ -42,7 +42,6 @@ public class RegistroActivity extends AppCompatActivity {
         edtContrasena = findViewById(R.id.edtContrasena);
         spTipoUsuario = findViewById(R.id.spTipoUsuario);
         rgGenero = findViewById(R.id.rgGenero);
-        chkTerminos = findViewById(R.id.chkTerminos);
         btnRegistrar = findViewById(R.id.btnRegistrar);
 
         btnRegistrar.setOnClickListener(v -> registrarUsuario());
@@ -94,11 +93,9 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
-        if (!chkTerminos.isChecked()) {
-            Toast.makeText(this, "Debe aceptar los términos y condiciones", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         Toast.makeText(this, "Registro completado correctamente", Toast.LENGTH_LONG).show();
+
+        Intent intent = new Intent(RegistroActivity.this, LugaresActivity.class);
+        startActivity(intent);
     }
 }
