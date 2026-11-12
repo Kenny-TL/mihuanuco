@@ -1,29 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/imgLugar"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_foreground"
+        android:contentDescription="Imagen del lugar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
-        android:id="@+id/txtNombreLugar"
-        android:layout_width="match_parent"
+        android:id="@+id/tvNombreLugar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:text="Nombre del lugar"
         android:textSize="18sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/imgLugar"
+        app:layout_constraintTop_toTopOf="@id/imgLugar" />
 
     <TextView
-        android:id="@+id/txtCategoria"
-        android:layout_width="match_parent"
+        android:id="@+id/tvCategoria"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Categoría" />
+        android:layout_marginTop="4dp"
+        android:text="Categoría"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/tvNombreLugar"
+        app:layout_constraintTop_toBottomOf="@id/tvNombreLugar" />
 
     <TextView
-        android:id="@+id/txtUbicacion"
-        android:layout_width="match_parent"
+        android:id="@+id/tvUbicacion"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Ubicación" />
+        android:layout_marginTop="4dp"
+        android:text="Ubicación"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/tvNombreLugar"
+        app:layout_constraintTop_toBottomOf="@id/tvCategoria" />
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

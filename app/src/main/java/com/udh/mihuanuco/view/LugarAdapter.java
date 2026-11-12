@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -40,9 +41,10 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
 
         Lugar lugar = lista.get(position);
 
-        holder.txtNombre.setText(lugar.getNombre());
-        holder.txtCategoria.setText("Categoría: " + lugar.getCategoria());
-        holder.txtUbicacion.setText("Ubicación: " + lugar.getUbicacion());
+        holder.tvNombre.setText(lugar.getNombre());
+        holder.tvCategoria.setText("Categoría: " + lugar.getCategoria());
+        holder.tvUbicacion.setText("Ubicación: " + lugar.getUbicacion());
+        holder.imgLugar.setImageResource(lugar.getImagen());
 
         holder.itemView.setOnClickListener(v -> {
 
@@ -52,6 +54,8 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
             intent.putExtra("categoria", lugar.getCategoria());
             intent.putExtra("ubicacion", lugar.getUbicacion());
             intent.putExtra("descripcion", lugar.getDescripcion());
+            intent.putExtra("imagen", lugar.getImagen());
+
 
             context.startActivity(intent);
         });
@@ -64,14 +68,16 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
 
     public static class LugarViewHolder extends RecyclerView.ViewHolder {
 
-        TextView txtNombre, txtCategoria, txtUbicacion;
+        TextView tvNombre, tvCategoria, tvUbicacion;
+        ImageView imgLugar;
 
         public LugarViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            txtNombre = itemView.findViewById(R.id.txtNombreLugar);
-            txtCategoria = itemView.findViewById(R.id.txtCategoria);
-            txtUbicacion = itemView.findViewById(R.id.txtUbicacion);
+            tvNombre = itemView.findViewById(R.id.tvNombreLugar);
+            tvCategoria = itemView.findViewById(R.id.tvCategoria);
+            tvUbicacion = itemView.findViewById(R.id.tvUbicacion);
+            imgLugar = itemView.findViewById(R.id.imgLugar);
         }
     }
 }

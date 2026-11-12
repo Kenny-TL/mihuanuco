@@ -10,7 +10,7 @@
     tools:context=".controller.DetalleLugarActivity">
 
     <TextView
-        android:id="@+id/txtDetalleNombre"
+        android:id="@+id/tvDetalleNombre"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Nombre del lugar"
@@ -20,35 +20,47 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <ImageView
+        android:id="@+id/imgDetalleLugar"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/kotosh"
+        android:contentDescription="Imagen del lugar"
+        app:layout_constraintTop_toBottomOf="@id/tvDetalleNombre"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
     <TextView
-        android:id="@+id/txtDetalleCategoria"
+        android:id="@+id/tvDetalleCategoria"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Categoría"
         android:textSize="18sp"
-        app:layout_constraintTop_toBottomOf="@id/txtDetalleNombre"
+        app:layout_constraintTop_toBottomOf="@id/imgDetalleLugar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="20dp" />
 
     <TextView
-        android:id="@+id/txtDetalleUbicacion"
+        android:id="@+id/tvDetalleUbicacion"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Ubicación"
         android:textSize="18sp"
-        app:layout_constraintTop_toBottomOf="@id/txtDetalleCategoria"
+        app:layout_constraintTop_toBottomOf="@id/tvDetalleCategoria"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="12dp" />
 
     <TextView
-        android:id="@+id/txtDetalleDescripcion"
+        android:id="@+id/tvDetalleDescripcion"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Descripción"
         android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@id/txtDetalleUbicacion"
+        app:layout_constraintTop_toBottomOf="@id/tvDetalleUbicacion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="20dp" />
