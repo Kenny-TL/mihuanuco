@@ -63,6 +63,9 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
             startActivity(intent);
             return true;
+        } else if (id == R.id.menu_cerrar_sesion) {
+            finish();
+            return true;
         }
 
         return super.onOptionsItemSelected(item);

@@ -17,4 +17,8 @@
         android:id="@+id/menu_proponer"
         android:title="Proponer lugar turístico" />
 
+    <item
+        android:id="@+id/menu_cerrar_sesion"
+        android:title="Cerrar sesion" />
+
 </menu>
