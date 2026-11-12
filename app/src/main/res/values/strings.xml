@@ -62,12 +62,6 @@
     <string name="error_password">Las contraseñas no coinciden</string>
     <string name="message_success">Operación realizada correctamente</string>
 
-    <string-array name="tipos_usuario">
-        <item>Seleccione tipo de usuario</item>
-        <item>Visitante</item>
-        <item>Admin</item>
-    </string-array>
-
     <string-array name="categorias_lugar">
         <item>Seleccione una categoría</item>
         <item>Cultural</item>

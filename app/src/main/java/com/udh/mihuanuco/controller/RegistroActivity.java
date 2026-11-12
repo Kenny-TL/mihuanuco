@@ -21,7 +21,6 @@ import com.udh.mihuanuco.R;
 public class RegistroActivity extends AppCompatActivity {
 
     EditText edtNombres, edtCorreo, edtContrasena;
-    Spinner spTipoUsuario;
     RadioGroup rgGenero;
     Button btnRegistrar;
 
@@ -40,7 +39,6 @@ public class RegistroActivity extends AppCompatActivity {
         edtNombres = findViewById(R.id.edtNombres);
         edtCorreo = findViewById(R.id.edtCorreo);
         edtContrasena = findViewById(R.id.edtContrasena);
-        spTipoUsuario = findViewById(R.id.spTipoUsuario);
         rgGenero = findViewById(R.id.rgGenero);
         btnRegistrar = findViewById(R.id.btnRegistrar);
 
@@ -80,11 +78,6 @@ public class RegistroActivity extends AppCompatActivity {
         if (contrasena.length() < 6) {
             edtContrasena.setError("Mínimo 6 caracteres");
             edtContrasena.requestFocus();
-            return;
-        }
-
-        if (spTipoUsuario.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Seleccione un tipo de usuario", Toast.LENGTH_SHORT).show();
             return;
         }
 
