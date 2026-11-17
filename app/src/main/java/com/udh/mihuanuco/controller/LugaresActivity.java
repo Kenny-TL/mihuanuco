@@ -1,6 +1,9 @@
 package com.udh.mihuanuco.controller;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +21,7 @@ public class LugaresActivity extends AppCompatActivity {
 
     RecyclerView rvLugares;
     LugarAdapter adapter;
+    EditText etBuscar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +36,21 @@ public class LugaresActivity extends AppCompatActivity {
         });
 
         rvLugares = findViewById(R.id.rvLugares);
+
+        etBuscar = findViewById(R.id.etBuscar);
+
+        etBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                adapter.filtrar(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) { }
+        });
 
         rvLugares.setLayoutManager(new LinearLayoutManager(this));
 

@@ -21,10 +21,12 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
 
     Context context;
     ArrayList<Lugar> lista;
+    ArrayList<Lugar> listaCompleta;
 
     public LugarAdapter(Context context, ArrayList<Lugar> lista) {
         this.context = context;
         this.lista = lista;
+        this.listaCompleta = new ArrayList<>(lista);
     }
 
     @NonNull
@@ -59,6 +61,22 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
 
             context.startActivity(intent);
         });
+    }
+
+    public void filtrar(String texto) {
+        lista.clear();
+        if (texto.trim().isEmpty()) {
+            lista.addAll(listaCompleta);
+        } else {
+            String buscado = texto.toLowerCase().trim();
+            for (Lugar l : listaCompleta) {
+                if (l.getNombre().toLowerCase().contains(buscado)) {
+                    lista.add(l);
+                }
+            }
+        }
+
+        notifyDataSetChanged();
     }
 
     @Override
