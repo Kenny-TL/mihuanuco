@@ -22,6 +22,8 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
     Context context;
     ArrayList<Lugar> lista;
     ArrayList<Lugar> listaCompleta;
+    String textoActual = "";
+    String categoriaActual = "Todas";
 
     public LugarAdapter(Context context, ArrayList<Lugar> lista) {
         this.context = context;
@@ -63,16 +65,27 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
         });
     }
 
-    public void filtrar(String texto) {
+    public void filtrarPorTexto(String texto) {
+        textoActual = texto;
+        aplicarFiltros();
+    }
+
+    public void filtrarPorCategoria(String categoria) {
+        categoriaActual = categoria;
+        aplicarFiltros();
+    }
+
+    private void aplicarFiltros() {
         lista.clear();
-        if (texto.trim().isEmpty()) {
-            lista.addAll(listaCompleta);
-        } else {
-            String buscado = texto.toLowerCase().trim();
-            for (Lugar l : listaCompleta) {
-                if (l.getNombre().toLowerCase().contains(buscado)) {
-                    lista.add(l);
-                }
+        String buscado = textoActual.toLowerCase().trim();
+
+        for (Lugar l : listaCompleta) {
+            boolean coincideNombre = l.getNombre().toLowerCase().contains(buscado);
+            boolean coincideCategoria = categoriaActual.equals("Todas")
+                    || l.getCategoria().equals(categoriaActual);
+
+            if (coincideNombre && coincideCategoria) {
+                lista.add(l);
             }
         }
 
