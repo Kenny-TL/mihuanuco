@@ -5,6 +5,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
 
@@ -26,6 +27,7 @@ public class LugaresActivity extends AppCompatActivity {
     LugarAdapter adapter;
     EditText etBuscar;
     Spinner spCategoria;
+    CheckBox cbSoloAbiertos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +44,7 @@ public class LugaresActivity extends AppCompatActivity {
         rvLugares = findViewById(R.id.rvLugares);
         etBuscar = findViewById(R.id.etBuscar);
         spCategoria = findViewById(R.id.spCategoria);
+        cbSoloAbiertos = findViewById(R.id.cbSoloAbiertos);
 
         etBuscar.addTextChangedListener(new TextWatcher() {
             @Override
@@ -65,6 +68,10 @@ public class LugaresActivity extends AppCompatActivity {
 
             @Override
             public void onNothingSelected(AdapterView<?> parent) { }
+        });
+
+        cbSoloAbiertos.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            adapter.filtrarSoloAbiertos(isChecked);
         });
 
         rvLugares.setLayoutManager(new LinearLayoutManager(this));

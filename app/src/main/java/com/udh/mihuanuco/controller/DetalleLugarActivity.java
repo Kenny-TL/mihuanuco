@@ -14,7 +14,7 @@ import com.udh.mihuanuco.R;
 
 public class DetalleLugarActivity extends AppCompatActivity {
 
-    TextView tvNombre, tvCategoria, tvUbicacion, tvDescripcion;
+    TextView tvNombre, tvCategoria, tvUbicacion, tvDescripcion, tvHorario;
     ImageView imgLugar;
 
     @Override
@@ -34,16 +34,24 @@ public class DetalleLugarActivity extends AppCompatActivity {
         tvUbicacion = findViewById(R.id.tvDetalleUbicacion);
         tvDescripcion = findViewById(R.id.tvDetalleDescripcion);
         imgLugar = findViewById(R.id.imgDetalleLugar);
+        tvHorario = findViewById(R.id.tvDetalleHorario);
 
         String nombre = getIntent().getStringExtra("nombre");
         String categoria = getIntent().getStringExtra("categoria");
         String ubicacion = getIntent().getStringExtra("ubicacion");
         String descripcion = getIntent().getStringExtra("descripcion");
         int imagen = getIntent().getIntExtra("imagen", 0);
+        int horaApertura = getIntent().getIntExtra("horaApertura", 0);
+        int horaCierre = getIntent().getIntExtra("horaCierre", 24);
 
         tvNombre.setText(nombre);
         tvCategoria.setText("Categoría: " + categoria);
         tvUbicacion.setText("Ubicación: " + ubicacion);
+        if (horaApertura == 0 && horaCierre == 24) {
+            tvHorario.setText("Horario: abierto las 24 horas");
+        } else {
+            tvHorario.setText("Horario: " + horaApertura + ":00 - " + horaCierre + ":00");
+        }
         tvDescripcion.setText("Descripción: \n" + descripcion);
         imgLugar.setImageResource(imagen);
     }

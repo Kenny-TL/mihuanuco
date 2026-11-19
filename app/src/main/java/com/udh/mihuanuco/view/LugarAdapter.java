@@ -16,6 +16,7 @@ import com.udh.mihuanuco.controller.DetalleLugarActivity;
 import com.udh.mihuanuco.model.Lugar;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHolder> {
 
@@ -24,6 +25,7 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
     ArrayList<Lugar> listaCompleta;
     String textoActual = "";
     String categoriaActual = "Todas";
+    boolean soloAbiertos = false;
 
     public LugarAdapter(Context context, ArrayList<Lugar> lista) {
         this.context = context;
@@ -49,6 +51,11 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
         holder.tvCategoria.setText("Categoría: " + lugar.getCategoria());
         holder.tvUbicacion.setText("Ubicación: " + lugar.getUbicacion());
         holder.imgLugar.setImageResource(lugar.getImagen());
+        if (lugar.getHoraApertura() == 0 && lugar.getHoraCierre() == 24) {
+            holder.tvHorario.setText("Horario: abierto las 24 horas");
+        } else {
+            holder.tvHorario.setText("Horario: " + lugar.getHoraApertura() + ":00 - " + lugar.getHoraCierre() + ":00");
+        }
 
         holder.itemView.setOnClickListener(v -> {
 
@@ -59,7 +66,8 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
             intent.putExtra("ubicacion", lugar.getUbicacion());
             intent.putExtra("descripcion", lugar.getDescripcion());
             intent.putExtra("imagen", lugar.getImagen());
-
+            intent.putExtra("horaApertura", lugar.getHoraApertura());
+            intent.putExtra("horaCierre", lugar.getHoraCierre());
 
             context.startActivity(intent);
         });
@@ -75,16 +83,23 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
         aplicarFiltros();
     }
 
+    public void filtrarSoloAbiertos(boolean activado) {
+        soloAbiertos = activado;
+        aplicarFiltros();
+    }
+
     private void aplicarFiltros() {
         lista.clear();
         String buscado = textoActual.toLowerCase().trim();
+        int horaActual = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
 
         for (Lugar l : listaCompleta) {
             boolean coincideNombre = l.getNombre().toLowerCase().contains(buscado);
             boolean coincideCategoria = categoriaActual.equals("Todas")
                     || l.getCategoria().equals(categoriaActual);
-
-            if (coincideNombre && coincideCategoria) {
+            boolean estaAbierto = !soloAbiertos
+                    || (horaActual >= l.getHoraApertura() && horaActual < l.getHoraCierre());
+            if (coincideNombre && coincideCategoria && estaAbierto) {
                 lista.add(l);
             }
         }
@@ -99,7 +114,7 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
 
     public static class LugarViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tvNombre, tvCategoria, tvUbicacion;
+        TextView tvNombre, tvCategoria, tvUbicacion, tvHorario;
         ImageView imgLugar;
 
         public LugarViewHolder(@NonNull View itemView) {
@@ -108,6 +123,7 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
             tvNombre = itemView.findViewById(R.id.tvNombreLugar);
             tvCategoria = itemView.findViewById(R.id.tvCategoria);
             tvUbicacion = itemView.findViewById(R.id.tvUbicacion);
+            tvHorario = itemView.findViewById(R.id.tvHorario);
             imgLugar = itemView.findViewById(R.id.imgLugar);
         }
     }

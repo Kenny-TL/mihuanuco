@@ -7,13 +7,18 @@ public class Lugar {
     private String ubicacion;
     private String descripcion;
     private int imagen;
+    private int horaApertura;
+    private int horaCierre;
 
-    public Lugar(String nombre, String categoria, String ubicacion, String descripcion, int imagen) {
+    public Lugar(String nombre, String categoria, String ubicacion, String descripcion,
+                 int imagen, int horaApertura, int horaCierre) {
         this.nombre = nombre;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.descripcion = descripcion;
         this.imagen = imagen;
+        this.horaApertura = horaApertura;
+        this.horaCierre = horaCierre;
     }
 
     public String getNombre() {
@@ -54,5 +59,21 @@ public class Lugar {
 
     public void setImagen(int imagen) {
         this.imagen = imagen;
+    }
+
+    public int getHoraApertura() {
+        return horaApertura;
+    }
+
+    public void setHoraApertura(int horaApertura) {
+        this.horaApertura = horaApertura;
+    }
+
+    public int getHoraCierre() {
+        return horaCierre;
+    }
+
+    public void setHoraCierre(int horaCierre) {
+        this.horaCierre = horaCierre;
     }
 }
