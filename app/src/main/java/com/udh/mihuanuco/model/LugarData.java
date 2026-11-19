@@ -1,4 +1,4 @@
-package com.udh.mihuanuco.model;
+/*package com.udh.mihuanuco.model;
 
 import com.udh.mihuanuco.R;
 
@@ -57,4 +57,4 @@ public class LugarData {
 
         return lista;
     }
-}
+*/

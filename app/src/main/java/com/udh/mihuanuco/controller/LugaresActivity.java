@@ -8,6 +8,7 @@ import android.widget.AdapterView;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,8 +19,18 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.udh.mihuanuco.R;
-import com.udh.mihuanuco.model.LugarData;
+import com.udh.mihuanuco.api.LugarApi;
+import com.udh.mihuanuco.api.SupabaseClient;
+import com.udh.mihuanuco.model.Lugar;
+//import com.udh.mihuanuco.model.LugarData;
 import com.udh.mihuanuco.view.LugarAdapter;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LugaresActivity extends AppCompatActivity {
 
@@ -76,8 +87,34 @@ public class LugaresActivity extends AppCompatActivity {
 
         rvLugares.setLayoutManager(new LinearLayoutManager(this));
 
-        adapter = new LugarAdapter(this, LugarData.obtenerLugares());
+        adapter = new LugarAdapter(this, new ArrayList<>());
 
         rvLugares.setAdapter(adapter);
+
+        cargarLugares();
+    }
+
+    private void cargarLugares() {
+        SupabaseClient.obtener().obtenerLugares().enqueue(new Callback<List<LugarApi>>() {
+            @Override
+            public void onResponse(Call<List<LugarApi>> call, Response<List<LugarApi>> respuesta) {
+                if (respuesta.isSuccessful() && respuesta.body() != null) {
+                    ArrayList<Lugar> lugares = new ArrayList<>();
+                    for (LugarApi api : respuesta.body()) {
+                        lugares.add(api.aLugar(LugaresActivity.this));
+                    }
+                    adapter.cargarLugares(lugares);
+                } else {
+                    Toast.makeText(LugaresActivity.this,
+                            "Error del servidor: " + respuesta.code(), Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<LugarApi>> call, Throwable t) {
+                Toast.makeText(LugaresActivity.this,
+                        "No se pudo conectar. Revisa tu internet.", Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

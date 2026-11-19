@@ -73,6 +73,12 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
         });
     }
 
+    public void cargarLugares(ArrayList<Lugar> nuevos) {
+        listaCompleta.clear();
+        listaCompleta.addAll(nuevos);
+        aplicarFiltros();
+    }
+
     public void filtrarPorTexto(String texto) {
         textoActual = texto;
         aplicarFiltros();
