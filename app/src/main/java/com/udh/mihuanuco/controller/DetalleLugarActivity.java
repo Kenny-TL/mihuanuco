@@ -1,7 +1,9 @@
 package com.udh.mihuanuco.controller;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -9,13 +11,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.udh.mihuanuco.R;
+import com.udh.mihuanuco.model.Resena;
+import com.udh.mihuanuco.model.ResenaData;
+import com.udh.mihuanuco.view.ResenaAdapter;
+
+import java.util.ArrayList;
 
 public class DetalleLugarActivity extends AppCompatActivity {
 
-    TextView tvNombre, tvCategoria, tvUbicacion, tvDescripcion, tvHorario;
+    TextView tvNombre, tvCategoria, tvUbicacion, tvDescripcion, tvHorario, tvPromedio, tvSinResenas;
     ImageView imgLugar;
+    RatingBar rbPromedio;          // <- nuevas
+    RecyclerView rvResenas;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +47,11 @@ public class DetalleLugarActivity extends AppCompatActivity {
         imgLugar = findViewById(R.id.imgDetalleLugar);
         tvHorario = findViewById(R.id.tvDetalleHorario);
 
+        rbPromedio = findViewById(R.id.rbPromedio);
+        tvPromedio = findViewById(R.id.tvPromedio);
+        tvSinResenas = findViewById(R.id.tvSinResenas);
+        rvResenas = findViewById(R.id.rvResenas);
+
         String nombre = getIntent().getStringExtra("nombre");
         String categoria = getIntent().getStringExtra("categoria");
         String ubicacion = getIntent().getStringExtra("ubicacion");
@@ -54,5 +70,24 @@ public class DetalleLugarActivity extends AppCompatActivity {
         }
         tvDescripcion.setText("Descripción: \n" + descripcion);
         imgLugar.setImageResource(imagen);
+
+        ArrayList<Resena> resenas = ResenaData.obtenerResenas(nombre);
+
+        rvResenas.setLayoutManager(new LinearLayoutManager(this));
+        rvResenas.setAdapter(new ResenaAdapter(this, resenas));
+
+        if (resenas.isEmpty()) {
+            tvSinResenas.setVisibility(View.VISIBLE);
+            rvResenas.setVisibility(View.GONE);
+        } else {
+            float suma = 0;
+            for (Resena r : resenas) {
+                suma += r.getCalificacion();
+            }
+            float promedio = suma / resenas.size();
+
+            rbPromedio.setRating(promedio);
+            tvPromedio.setText(String.format("%.1f (%d reseñas)", promedio, resenas.size()));
+        }
     }
 }
