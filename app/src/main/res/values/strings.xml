@@ -57,10 +57,10 @@
     <string name="btn_submit_proposal">Enviar propuesta</string>
 
     <string-array name="categorias_lugar">
-    <item>Seleccione una categoría</item>
-    <item>Cultural</item>
-    <item>Natural</item>
-    <item>Gastronómica</item>
+        <item>Seleccione una categoría</item>
+        <item>Cultural</item>
+        <item>Natural</item>
+        <item>Gastronómica</item>
     </string-array>
 
     <string-array name="categorias_filtro">

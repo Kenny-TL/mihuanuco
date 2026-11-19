@@ -25,7 +25,7 @@ public class DetalleLugarActivity extends AppCompatActivity {
 
     TextView tvNombre, tvCategoria, tvUbicacion, tvDescripcion, tvHorario, tvPromedio, tvSinResenas;
     ImageView imgLugar;
-    RatingBar rbPromedio;          // <- nuevas
+    RatingBar rbPromedio;
     RecyclerView rvResenas;
 
     @Override

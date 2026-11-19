@@ -1,6 +1,8 @@
 package com.udh.mihuanuco.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -16,6 +18,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.udh.mihuanuco.R;
+import com.udh.mihuanuco.api.SupabaseClient;
+import com.udh.mihuanuco.logic.PropuestaRules;
+import com.udh.mihuanuco.model.Propuesta;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class ProponerLugarActivity extends AppCompatActivity {
 
@@ -24,7 +33,9 @@ public class ProponerLugarActivity extends AppCompatActivity {
     RadioGroup rgAcceso;
     CheckBox chkConfirmacion;
     Switch swFotografias;
-    Button btnEnviarPropuesta;
+    Button btnEnviarPropuesta, btnVerPropuestas;
+
+    long idEdicion = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +57,40 @@ public class ProponerLugarActivity extends AppCompatActivity {
         chkConfirmacion = findViewById(R.id.chkConfirmacion);
         swFotografias = findViewById(R.id.swFotografias);
         btnEnviarPropuesta = findViewById(R.id.btnEnviarPropuesta);
+        btnVerPropuestas = findViewById(R.id.btnVerPropuestas);
 
         btnEnviarPropuesta.setOnClickListener(v -> enviarPropuesta());
+        btnVerPropuestas.setOnClickListener(v ->
+                startActivity(new Intent(this, MisPropuestasActivity.class)));
+
+        idEdicion = getIntent().getLongExtra("id", -1);
+        if (idEdicion != -1) {
+            cargarDatosParaEditar();
+        }
+    }
+
+    private void cargarDatosParaEditar() {
+        Intent i = getIntent();
+        edtNombreLugar.setText(i.getStringExtra("nombre"));
+        edtUbicacion.setText(i.getStringExtra("ubicacion"));
+        edtDescripcion.setText(i.getStringExtra("descripcion"));
+        swFotografias.setChecked(i.getBooleanExtra("tiene_fotos", false));
+
+        String categoria = i.getStringExtra("categoria");
+        for (int p = 0; p < spCategoria.getCount(); p++) {
+            if (spCategoria.getItemAtPosition(p).toString().equals(categoria)) {
+                spCategoria.setSelection(p);
+            }
+        }
+
+        if ("Libre".equals(i.getStringExtra("acceso"))) {
+            rgAcceso.check(R.id.rbLibre);
+        } else {
+            rgAcceso.check(R.id.rbPagado);
+        }
+
+        btnEnviarPropuesta.setText("Guardar cambios");
+        btnVerPropuestas.setVisibility(View.GONE);
     }
 
     private void enviarPropuesta() {
@@ -89,6 +132,64 @@ public class ProponerLugarActivity extends AppCompatActivity {
             return;
         }
 
-        Toast.makeText(this, "Propuesta enviada correctamente", Toast.LENGTH_LONG).show();
+        String error = PropuestaRules.validar(nombre, descripcion);
+        if (error != null) {
+            Toast.makeText(this, error, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        Propuesta propuesta = new Propuesta();
+        propuesta.nombre = nombre;
+        propuesta.ubicacion = ubicacion;
+        propuesta.descripcion = descripcion;
+        propuesta.categoria = spCategoria.getSelectedItem().toString();
+        propuesta.acceso = (rgAcceso.getCheckedRadioButtonId() == R.id.rbLibre) ? "Libre" : "Pagado";
+        propuesta.tieneFotos = swFotografias.isChecked();
+
+        btnEnviarPropuesta.setEnabled(false);
+
+        Callback<Void> respuesta = new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> r) {
+                btnEnviarPropuesta.setEnabled(true);
+                if (r.isSuccessful()) {
+                    if (idEdicion == -1) {
+                        Toast.makeText(ProponerLugarActivity.this,
+                                "Propuesta guardada correctamente", Toast.LENGTH_LONG).show();
+                        limpiarFormulario();
+                    } else {
+                        Toast.makeText(ProponerLugarActivity.this,
+                                "Cambios guardados", Toast.LENGTH_LONG).show();
+                        finish();
+                    }
+                } else {
+                    Toast.makeText(ProponerLugarActivity.this,
+                            "Error del servidor: " + r.code(), Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                btnEnviarPropuesta.setEnabled(true);
+                Toast.makeText(ProponerLugarActivity.this,
+                        "Sin conexión: no se pudo enviar la propuesta", Toast.LENGTH_LONG).show();
+            }
+        };
+
+        if (idEdicion == -1) {
+            SupabaseClient.obtener().crearPropuesta(propuesta).enqueue(respuesta);
+        } else {
+            SupabaseClient.obtener().editarPropuesta("eq." + idEdicion, propuesta).enqueue(respuesta);
+        }
+    }
+
+    private void limpiarFormulario() {
+        edtNombreLugar.setText("");
+        edtUbicacion.setText("");
+        edtDescripcion.setText("");
+        spCategoria.setSelection(0);
+        rgAcceso.clearCheck();
+        chkConfirmacion.setChecked(false);
+        swFotografias.setChecked(false);
     }
 }
