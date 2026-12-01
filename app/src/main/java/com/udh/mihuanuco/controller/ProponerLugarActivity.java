@@ -1,27 +1,40 @@
 package com.udh.mihuanuco.controller;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.MimeTypeMap;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
+import com.udh.mihuanuco.BuildConfig;
 import com.udh.mihuanuco.R;
 import com.udh.mihuanuco.api.SupabaseClient;
 import com.udh.mihuanuco.logic.PropuestaRules;
 import com.udh.mihuanuco.model.Propuesta;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -33,8 +46,18 @@ public class ProponerLugarActivity extends AppCompatActivity {
     RadioGroup rgAcceso;
     CheckBox chkConfirmacion;
     Switch swFotografias;
-    Button btnEnviarPropuesta, btnVerPropuestas;
+    Button btnEnviarPropuesta, btnVerPropuestas, btnElegirFoto;
+    ImageView imgVistaPrevia;
 
+    Uri fotoUri;
+    ActivityResultLauncher<PickVisualMediaRequest> selectorFoto =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    fotoUri = uri;
+                    Glide.with(this).load(uri).into(imgVistaPrevia);
+                    imgVistaPrevia.setVisibility(View.VISIBLE);
+                }
+            });
     long idEdicion = -1;
 
     @Override
@@ -58,6 +81,8 @@ public class ProponerLugarActivity extends AppCompatActivity {
         swFotografias = findViewById(R.id.swFotografias);
         btnEnviarPropuesta = findViewById(R.id.btnEnviarPropuesta);
         btnVerPropuestas = findViewById(R.id.btnVerPropuestas);
+        btnElegirFoto = findViewById(R.id.btnElegirFoto);
+        imgVistaPrevia = findViewById(R.id.imgVistaPrevia);
 
         btnEnviarPropuesta.setOnClickListener(v -> enviarPropuesta());
         btnVerPropuestas.setOnClickListener(v ->
@@ -67,6 +92,14 @@ public class ProponerLugarActivity extends AppCompatActivity {
         if (idEdicion != -1) {
             cargarDatosParaEditar();
         }
+
+        swFotografias.setOnCheckedChangeListener((boton, activado) ->
+                btnElegirFoto.setVisibility(activado ? View.VISIBLE : View.GONE));
+
+        btnElegirFoto.setOnClickListener(v -> selectorFoto.launch(
+                new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build()));
     }
 
     private void cargarDatosParaEditar() {
@@ -92,6 +125,61 @@ public class ProponerLugarActivity extends AppCompatActivity {
         btnEnviarPropuesta.setText("Guardar cambios");
         btnVerPropuestas.setVisibility(View.GONE);
     }
+
+
+    private void subirFoto(Uri uri, java.util.function.Consumer<String> alTerminar) {
+        btnEnviarPropuesta.setEnabled(false);
+
+        new Thread(() -> {
+            try {
+                String tipo = getContentResolver().getType(uri);
+                if (tipo == null) tipo = "image/jpeg";
+
+                ByteArrayOutputStream salida = new ByteArrayOutputStream();
+                try (InputStream in = getContentResolver().openInputStream(uri)) {
+                    byte[] buffer = new byte[8192];
+                    int leidos;
+                    while ((leidos = in.read(buffer)) != -1) {
+                        salida.write(buffer, 0, leidos);
+                    }
+                }
+                byte[] bytes = salida.toByteArray();
+
+                if (bytes.length > 5 * 1024 * 1024) {
+                    runOnUiThread(() -> {
+                        btnEnviarPropuesta.setEnabled(true);
+                        Toast.makeText(this, "La foto supera los 5 MB", Toast.LENGTH_LONG).show();
+                    });
+                    return;
+                }
+
+                String extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(tipo);
+                String archivo = System.currentTimeMillis() + "." + extension;
+                String base = BuildConfig.SUPABASE_URL.replaceAll("/+$", "") + "/storage/v1/object/";
+
+                RequestBody cuerpo = RequestBody.create(MediaType.parse(tipo), bytes);
+                Response<Void> r = SupabaseClient.obtener()
+                        .subirFoto(base + "fotos/" + archivo, cuerpo).execute();
+
+                if (r.isSuccessful()) {
+                    String urlPublica = base + "public/fotos/" + archivo;
+                    runOnUiThread(() -> alTerminar.accept(urlPublica));
+                } else {
+                    runOnUiThread(() -> {
+                        btnEnviarPropuesta.setEnabled(true);
+                        Toast.makeText(this, "No se pudo subir la foto: " + r.code(),
+                                Toast.LENGTH_LONG).show();
+                    });
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    btnEnviarPropuesta.setEnabled(true);
+                    Toast.makeText(this, "Error al subir la foto", Toast.LENGTH_LONG).show();
+                });
+            }
+        }).start();
+    }
+
 
     private void enviarPropuesta() {
 
@@ -138,6 +226,12 @@ public class ProponerLugarActivity extends AppCompatActivity {
             return;
         }
 
+        if (swFotografias.isChecked() && fotoUri == null && idEdicion == -1) {
+            Toast.makeText(this, "Elige una foto o apaga la opción de fotografías", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+
         Propuesta propuesta = new Propuesta();
         propuesta.nombre = nombre;
         propuesta.ubicacion = ubicacion;
@@ -146,6 +240,17 @@ public class ProponerLugarActivity extends AppCompatActivity {
         propuesta.acceso = (rgAcceso.getCheckedRadioButtonId() == R.id.rbLibre) ? "Libre" : "Pagado";
         propuesta.tieneFotos = swFotografias.isChecked();
 
+        if (swFotografias.isChecked() && fotoUri != null) {
+            subirFoto(fotoUri, url -> {
+                propuesta.fotoUrl = url;
+                guardarPropuesta(propuesta);
+            });
+        } else {
+            guardarPropuesta(propuesta);
+        }
+    }
+
+    private void guardarPropuesta(Propuesta propuesta) {
         btnEnviarPropuesta.setEnabled(false);
 
         Callback<Void> respuesta = new Callback<Void>() {
@@ -182,7 +287,6 @@ public class ProponerLugarActivity extends AppCompatActivity {
             SupabaseClient.obtener().editarPropuesta("eq." + idEdicion, propuesta).enqueue(respuesta);
         }
     }
-
     private void limpiarFormulario() {
         edtNombreLugar.setText("");
         edtUbicacion.setText("");
@@ -191,5 +295,7 @@ public class ProponerLugarActivity extends AppCompatActivity {
         rgAcceso.clearCheck();
         chkConfirmacion.setChecked(false);
         swFotografias.setChecked(false);
+        fotoUri = null;
+        imgVistaPrevia.setVisibility(View.GONE);
     }
 }

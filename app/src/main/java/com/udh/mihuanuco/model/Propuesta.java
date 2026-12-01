@@ -9,6 +9,8 @@ public class Propuesta {
     public String descripcion;
     public String categoria;
     public String acceso;
+    @SerializedName("foto_url")
+    public String fotoUrl;
 
     @SerializedName("tiene_fotos")
     public boolean tieneFotos;
