@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/edtAutorResena"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tu nombre (opcional)"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLength="40" />
+
+    <RatingBar
+        android:id="@+id/rbNuevaResena"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:numStars="5"
+        android:stepSize="1"
+        android:rating="0" />
+
+    <EditText
+        android:id="@+id/edtNuevaResena"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Tu comentario o recomendación"
+        android:inputType="textCapSentences|textMultiLine"
+        android:minLines="3"
+        android:maxLength="500"
+        android:gravity="top" />
+</LinearLayout>

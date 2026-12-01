@@ -4,11 +4,12 @@ import com.udh.mihuanuco.model.Resena;
 
 public class ResenaApi {
 
+    public long id;
     public String autor;
     public int calificacion;
     public String comentario;
 
     public Resena aResena(String nombreLugar) {
-        return new Resena(nombreLugar, autor, calificacion, comentario);
+        return new Resena(id, nombreLugar, autor, calificacion, comentario);
     }
 }

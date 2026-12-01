@@ -1,4 +1,4 @@
-package com.udh.mihuanuco.model;
+/* package com.udh.mihuanuco.model;
 
 import java.util.ArrayList;
 
@@ -24,4 +24,4 @@ public class ResenaData {
 
         return delLugar;
     }
-}
+} */

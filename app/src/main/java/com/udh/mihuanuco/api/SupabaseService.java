@@ -19,8 +19,8 @@ public interface SupabaseService {
     @GET("lugares?select=*&order=id")
     Call<List<LugarApi>> obtenerLugares();
 
-    @GET("resenas?select=autor,calificacion,comentario,lugares!inner(nombre)&order=creado_en")
-    Call<List<ResenaApi>> obtenerResenas(@Query("lugares.nombre") String filtro);
+    @GET("resenas?select=id,autor,calificacion,comentario&order=creado_en")
+    Call<List<ResenaApi>> obtenerResenas(@Query("lugar_id") String filtro);
 
     @GET("propuestas?select=*&order=id.desc")
     Call<List<Propuesta>> obtenerPropuestas();
@@ -36,4 +36,13 @@ public interface SupabaseService {
 
     @POST
     Call<Void> subirFoto(@Url String url, @Body RequestBody foto);
+
+    @POST("resenas")
+    Call<Void> crearResena(@Body ResenaEnvio resena);
+
+    @PATCH("resenas")
+    Call<Void> editarResena(@Query("id") String filtroId, @Body ResenaEnvio resena);
+
+    @DELETE("resenas")
+    Call<Void> eliminarResena(@Query("id") String filtroId);
 }

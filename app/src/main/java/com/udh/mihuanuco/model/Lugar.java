@@ -2,6 +2,7 @@ package com.udh.mihuanuco.model;
 
 public class Lugar {
 
+    private long id;
     private String nombre;
     private String categoria;
     private String ubicacion;
@@ -10,8 +11,9 @@ public class Lugar {
     private int horaApertura;
     private int horaCierre;
 
-    public Lugar(String nombre, String categoria, String ubicacion, String descripcion,
+    public Lugar(long id,String nombre, String categoria, String ubicacion, String descripcion,
                  int imagen, int horaApertura, int horaCierre) {
+        this.id = id;
         this.nombre = nombre;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
@@ -20,6 +22,10 @@ public class Lugar {
         this.horaApertura = horaApertura;
         this.horaCierre = horaCierre;
     }
+
+    public long getId() {return id;}
+
+    public void setId(long id) {this.id = id;}
 
     public String getNombre() {
         return nombre;

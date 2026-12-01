@@ -68,6 +68,8 @@ public class LugarAdapter extends RecyclerView.Adapter<LugarAdapter.LugarViewHol
             intent.putExtra("imagen", lugar.getImagen());
             intent.putExtra("horaApertura", lugar.getHoraApertura());
             intent.putExtra("horaCierre", lugar.getHoraCierre());
+            intent.putExtra("id", lugar.getId());
+            intent.putExtra("nombre", lugar.getNombre());
 
             context.startActivity(intent);
         });

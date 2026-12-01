@@ -20,6 +20,16 @@ public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ResenaView
     Context context;
     ArrayList<Resena> lista;
 
+    public interface AlTocar {
+        void alTocar(Resena resena);
+    }
+
+    AlTocar oyente;
+
+    public void setOyente(AlTocar oyente) {
+        this.oyente = oyente;
+    }
+
     public ResenaAdapter(Context context, ArrayList<Resena> lista) {
         this.context = context;
         this.lista = lista;
@@ -39,11 +49,20 @@ public class ResenaAdapter extends RecyclerView.Adapter<ResenaAdapter.ResenaView
         holder.tvAutor.setText(resena.getAutor());
         holder.rbResena.setRating(resena.getCalificacion());
         holder.tvComentario.setText(resena.getComentario());
+        holder.itemView.setOnClickListener(v -> {
+            if (oyente != null) oyente.alTocar(resena);
+        });
     }
 
     @Override
     public int getItemCount() {
         return lista.size();
+    }
+
+    public void actualizar(ArrayList<Resena> nuevas) {
+        lista.clear();
+        lista.addAll(nuevas);
+        notifyDataSetChanged();
     }
 
     public static class ResenaViewHolder extends RecyclerView.ViewHolder {

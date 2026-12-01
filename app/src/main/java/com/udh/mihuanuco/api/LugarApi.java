@@ -25,7 +25,7 @@ public class LugarApi {
         int recurso = context.getResources()
                 .getIdentifier(nombreImagen, "drawable", context.getPackageName());
 
-        return new Lugar(nombre, categoria, ubicacion, descripcion,
+        return new Lugar(id, nombre, categoria, ubicacion, descripcion,
                 recurso, horaApertura, horaCierre);
     }
 }
